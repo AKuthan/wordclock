@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wordclock</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f3ee;
+      --fg: #1d1b18;
+      --muted: #7a746b;
+      --accent: #b4532a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #15140f;
+        --fg: #efe9dd;
+        --muted: #8d877b;
+        --accent: #e58b5b;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    main {
+      display: grid;
+      place-content: center;
+      gap: 1.25rem;
+      padding: 2rem;
+      text-align: center;
+    }
+    .lead {
+      margin: 0;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      color: var(--muted);
+    }
+    .phrase {
+      margin: 0;
+      max-width: 16ch;
+      font-size: clamp(2.5rem, 9vw, 6.5rem);
+      font-weight: normal;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    .digital {
+      margin: 0;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.95rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    footer {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 1.25rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    label { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+    input[type="checkbox"] { accent-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="lead">it's</p>
+    <h1 class="phrase" id="phrase" aria-live="polite"></h1>
+    <p class="digital" id="digital"></p>
+  </main>
+  <footer>
+    <label><input type="checkbox" id="fuzzy"> fuzzy</label>
+    <label><input type="checkbox" id="period"> part of day</label>
+  </footer>
+
+  <script src="wordclock.js"></script>
+  <script>
+    (function () {
+      var phraseEl = document.getElementById('phrase');
+      var digitalEl = document.getElementById('digital');
+      var fuzzyEl = document.getElementById('fuzzy');
+      var periodEl = document.getElementById('period');
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function render() {
+        var now = new Date();
+        var words = wordclock.dateToWords(now, {
+          fuzzy: fuzzyEl.checked,
+          period: periodEl.checked,
+        });
+        if (phraseEl.textContent !== words) {
+          phraseEl.textContent = words;
+          document.title = words;
+        }
+        digitalEl.textContent =
+          pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+      }
+
+      fuzzyEl.addEventListener('change', render);
+      periodEl.addEventListener('change', render);
+      render();
+      setInterval(render, 1000);
+    })();
+  </script>
+</body>
+</html>
