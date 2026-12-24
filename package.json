@@ -8,7 +8,7 @@
     "wordclock": "cli.js"
   },
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "keywords": ["clock", "time", "words", "cli"],
   "license": "MIT",

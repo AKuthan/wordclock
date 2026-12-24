@@ -73,7 +73,7 @@ timeToWords(9, 23, options); // "about twenty-five past nine"
 ## Python
 
 The same logic is available as a single-file Python module in `python/`,
-with no dependencies beyond the standard library (Python 3.9+):
+with no dependencies beyond the standard library (Python 3.11+):
 
 ```python
 from wordclock import time_to_words
